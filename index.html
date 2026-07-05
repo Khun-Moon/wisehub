@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wise Hub &#x83ef;&#x601d;&#x532f; &mdash; Inclusive Job Design Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0d9488;--teal-dark:#0f766e;--teal-light:#ccfbf1;--teal-mid:#5eead4;--amber:#f59e0b;--amber-light:#fef3c7;--slate:#1e293b;--slate-mid:#475569;--slate-light:#94a3b8;--bg:#f1f5f9;--white:#ffffff;--border:#e2e8f0;--red:#ef4444;--red-light:#fee2e2;--green:#10b981;--green-light:#d1fae5;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);--r:12px;--rs:8px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);min-height:100vh;font-size:15px;line-height:1.6}
+nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.nav-inner{max-width:900px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;gap:8px}
+.nav-icon{font-size:22px}.nav-brand{font-size:16px;font-weight:700;color:var(--slate)}.nav-sub{font-size:12px;color:var(--slate-mid);font-weight:400;margin-left:4px}
+#pb-wrap{height:3px;background:var(--border);position:sticky;top:58px;z-index:99}
+#pb{height:100%;background:var(--teal);width:0%;transition:width .4s ease}
+.screen{display:none}.screen.active{display:block}
+#s0{background:linear-gradient(135deg,#f0fdf4 0%,#e0f2fe 100%);min-height:calc(100vh - 61px);display:flex;align-items:center;justify-content:center;padding:48px 20px}
+#s0.active{display:flex}
+.hero-inner{max-width:680px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--teal-light);color:var(--teal-dark);font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;margin-bottom:28px;border:1px solid var(--teal-mid)}
+.hero-title{font-size:clamp(26px,5vw,42px);font-weight:800;color:var(--slate);line-height:1.2;margin-bottom:18px}
+.hero-title em{color:var(--teal);font-style:normal}
+.hero-sub{font-size:17px;color:var(--slate-mid);margin-bottom:36px;line-height:1.7}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px}
+.pill{background:var(--white);border:1px solid var(--border);border-radius:99px;padding:8px 18px;font-size:13px;font-weight:500;color:var(--slate);box-shadow:var(--shadow)}
+.btn-primary{background:var(--teal);color:var(--white);border:none;border-radius:var(--rs);padding:16px 36px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .1s;box-shadow:0 4px 12px rgba(13,148,136,.3);display:inline-flex;align-items:center;gap:8px;font-family:inherit}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px)}.hero-note{margin-top:14px;font-size:13px;color:var(--slate-light)}
+.step-page{max-width:740px;margin:0 auto;padding:32px 20px 60px}
+.step-indicator{display:flex;align-items:center;justify-content:center;margin-bottom:32px}
+.step-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--slate-light);transition:all .3s;flex-shrink:0}
+.step-dot.active{border-color:var(--teal);background:var(--teal);color:var(--white)}.step-dot.done{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark)}
+.step-line{flex:1;height:2px;background:var(--border);transition:background .3s;max-width:80px}.step-line.done{background:var(--teal)}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-md);padding:32px;margin-bottom:20px}
+.card-title{font-size:20px;font-weight:700;color:var(--slate);margin-bottom:6px}.card-sub{font-size:14px;color:var(--slate-mid);margin-bottom:28px}
+.field{margin-bottom:24px}.field-label{display:block;font-size:14px;font-weight:600;color:var(--slate);margin-bottom:8px}
+.tinput{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:15px;font-family:inherit;color:var(--slate);outline:none;transition:border-color .2s;background:var(--white)}.tinput:focus{border-color:var(--teal)}
+select{width:100%;padding:11px 36px 11px 14px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:15px;font-family:inherit;color:var(--slate);background:var(--white);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .2s}select:focus{border-color:var(--teal)}
+textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:15px;font-family:inherit;color:var(--slate);outline:none;resize:vertical;min-height:80px;transition:border-color .2s}textarea:focus{border-color:var(--teal)}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.opt-grid.cols2{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.opt-item{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 12px;cursor:pointer;transition:border-color .15s,background .15s;user-select:none;font-size:14px;font-weight:500;color:var(--slate);position:relative}
+.opt-item input[type=radio],.opt-item input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
+.opt-item:hover{border-color:var(--teal-mid);background:#f0fdf4}.opt-item.sel{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark)}
+.opt-check{width:16px;height:16px;border:2px solid var(--slate-light);border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;transition:all .15s;color:transparent}
+.opt-item.sel .opt-check{background:var(--teal);border-color:var(--teal);color:var(--white)}.opt-check.sq{border-radius:4px}
+.err-msg{display:none;color:var(--red);font-size:12px;margin-top:6px;font-weight:500}.has-error .err-msg{display:block}
+.has-error .opt-grid{outline:1.5px solid var(--red);border-radius:var(--rs);padding:8px}.has-error .tinput,.has-error select{border-color:var(--red)}
+.readiness-list{display:flex;flex-direction:column;gap:12px}
+.readiness-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);border-radius:var(--rs);border:1.5px solid var(--border);flex-wrap:wrap}
+.readiness-label{flex:1;font-size:14px;font-weight:500;color:var(--slate);min-width:160px}.readiness-btns{display:flex;gap:6px;flex-shrink:0}
+.rb{padding:5px 12px;border-radius:99px;border:1.5px solid var(--border);background:var(--white);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--slate-mid);white-space:nowrap;font-family:inherit}
+.rb:hover{border-color:var(--teal);color:var(--teal)}.rb.sr{border-color:var(--green);background:var(--green-light);color:#065f46}.rb.sp{border-color:var(--amber);background:var(--amber-light);color:#92400e}.rb.sn{border-color:var(--red);background:var(--red-light);color:#991b1b}.r-error{border-color:var(--red)!important}
+.step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.btn-back{background:none;border:1.5px solid var(--border);border-radius:var(--rs);padding:12px 24px;font-size:14px;font-weight:600;color:var(--slate-mid);cursor:pointer;transition:all .15s;font-family:inherit}.btn-back:hover{border-color:var(--slate-mid);color:var(--slate)}
+.btn-next{background:var(--teal);color:var(--white);border:none;border-radius:var(--rs);padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;font-family:inherit}.btn-next:hover{background:var(--teal-dark)}
+#s5{min-height:calc(100vh - 61px);align-items:center;justify-content:center;flex-direction:column;gap:24px;padding:40px 20px}#s5.active{display:flex}
+.spinner{width:56px;height:56px;border:4px solid var(--teal-light);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}#loading-msg{font-size:16px;font-weight:600;color:var(--slate-mid);text-align:center}
+#s6.active{display:block}
+.report-hero{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 100%);color:var(--white);padding:40px 20px;text-align:center}
+.report-hero h1{font-size:26px;font-weight:800;margin-bottom:6px}.report-hero p{font-size:15px;opacity:.85}
+.report-body{max-width:860px;margin:0 auto;padding:32px 20px}.report-section{margin-bottom:32px}
+.section-title{font-size:17px;font-weight:700;color:var(--slate);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--teal-light);display:flex;align-items:center;gap:8px}
+.section-num{width:26px;height:26px;background:var(--teal);color:var(--white);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.snapshot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.snap-item{background:var(--bg);border-radius:var(--rs);padding:12px 14px;border:1px solid var(--border)}
+.snap-label{font-size:11px;font-weight:600;color:var(--slate-light);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.snap-val{font-size:14px;font-weight:600;color:var(--slate)}
+.snap-desc{font-size:14px;color:var(--slate-mid);margin-top:12px;line-height:1.6}
+.score-wrap{display:flex;align-items:center;gap:24px;padding:20px;border-radius:var(--r);border:2px solid;flex-wrap:wrap}
+.score-wrap.high{border-color:var(--green);background:var(--green-light)}.score-wrap.mid{border-color:var(--amber);background:var(--amber-light)}.score-wrap.low{border-color:var(--red);background:var(--red-light)}
+.score-circle{width:72px;height:72px;border-radius:50%;border:4px solid;display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0}
+.score-wrap.high .score-circle{border-color:var(--green);color:#065f46}.score-wrap.mid .score-circle{border-color:var(--amber);color:#92400e}.score-wrap.low .score-circle{border-color:var(--red);color:#991b1b}
+.score-num{font-size:18px;font-weight:800;line-height:1}.score-pct{font-size:10px;font-weight:600}
+.score-badge{font-size:18px;font-weight:800;margin-bottom:4px}
+.score-wrap.high .score-badge{color:#065f46}.score-wrap.mid .score-badge{color:#92400e}.score-wrap.low .score-badge{color:#991b1b}
+.score-msg{font-size:14px;color:var(--slate-mid);line-height:1.5}
+.gap-alert{background:var(--red-light);border:1px solid #fca5a5;border-radius:var(--rs);padding:12px 16px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.gap-icon{font-size:16px;flex-shrink:0;margin-top:1px}.gap-text{font-size:14px;color:#7f1d1d;font-weight:600}.gap-fix{font-size:13px;color:#991b1b;margin-top:3px}
+.table-wrap{overflow-x:auto;border-radius:var(--rs);border:1px solid var(--border)}
+.opp-table{width:100%;border-collapse:collapse;font-size:13px}
+.opp-table th{background:var(--teal);color:var(--white);font-weight:600;padding:10px 12px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.opp-table th:first-child{border-radius:8px 0 0 0}.opp-table th:last-child{border-radius:0 8px 0 0}
+.opp-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--slate)}
+.opp-table tr:last-child td{border-bottom:none}.opp-table tr:nth-child(even) td{background:#f8fafc}.opp-table td:first-child{font-weight:600}
+.role-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.role-header{margin-bottom:12px}.role-title{font-size:17px;font-weight:700;color:var(--slate);margin-bottom:8px}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;margin-right:4px;margin-bottom:4px}
+.tag-teal{background:var(--teal-light);color:var(--teal-dark)}.tag-amber{background:var(--amber-light);color:#92400e}.tag-green{background:var(--green-light);color:#065f46}.tag-slate{background:var(--bg);color:var(--slate-mid);border:1px solid var(--border)}
+.role-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:560px){.role-body{grid-template-columns:1fr}}
+.role-col-label{font-size:11px;font-weight:700;color:var(--slate-light);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.role-col p{font-size:13px;color:var(--slate-mid);line-height:1.6}.role-tasks{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.role-task{background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);padding:3px 9px;font-size:12px;color:var(--slate)}
+.pathway-steps{display:flex;flex-direction:column;gap:12px}
+.pathway-step{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;background:var(--white);border:1px solid var(--border);border-radius:var(--rs);box-shadow:var(--shadow)}
+.step-num-circle{width:30px;height:30px;background:var(--teal);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.pathway-step p{font-size:14px;color:var(--slate);padding-top:4px;line-height:1.6}
+.funding-note{background:var(--white);border:1px solid var(--border);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px;font-size:14px;color:var(--slate);line-height:1.6;box-shadow:var(--shadow)}
+.funding-note.highlight{border-color:var(--teal);background:var(--teal-light)}
+.advice-box{background:var(--white);border-left:4px solid var(--teal);border-radius:0 var(--rs) var(--rs) 0;padding:16px 20px;font-size:14px;color:var(--slate);line-height:1.75;box-shadow:var(--shadow)}
+.action-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.action-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.action-week{font-size:11px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.action-card p{font-size:13px;color:var(--slate-mid);line-height:1.6}
+.cta-section{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 100%);border-radius:var(--r);padding:36px 32px;text-align:center;color:var(--white);margin-bottom:28px}
+.cta-section h2{font-size:22px;font-weight:800;margin-bottom:8px}.cta-section p{font-size:14px;opacity:.88;margin-bottom:24px;line-height:1.6}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:var(--white);color:var(--teal-dark);border:none;border-radius:var(--rs);padding:13px 24px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-white:hover{opacity:.9}
+.btn-outline-w{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.6);border-radius:var(--rs);padding:13px 24px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-outline-w:hover{border-color:var(--white)}
+.disclaimer{font-size:12px;color:var(--slate-light);line-height:1.6;padding:0 20px 20px;max-width:860px;margin:0 auto;text-align:center}
+.btn-reset{background:none;border:1.5px solid var(--border);border-radius:var(--rs);padding:12px 24px;font-size:14px;font-weight:600;color:var(--slate-mid);cursor:pointer;transition:all .15s;font-family:inherit;margin:0 auto 24px;display:block}
+.btn-reset:hover{border-color:var(--slate-mid);color:var(--slate)}
+@media(max-width:640px){.card{padding:20px}.step-line{max-width:40px}.readiness-item{flex-direction:column;align-items:flex-start}.step-page{padding:20px 14px 60px}.cta-section{padding:24px 20px}}
+
+.submit-section{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:28px 28px 24px;margin-bottom:28px;box-shadow:var(--shadow-md)}
+.submit-title{font-size:18px;font-weight:700;color:var(--slate);margin-bottom:6px}
+.submit-sub{font-size:14px;color:var(--slate-mid);margin-bottom:20px}
+.submit-form{}
+.submit-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.submit-field label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:6px}
+.submit-field input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:14px;font-family:inherit;color:var(--slate);outline:none;transition:border-color .2s}
+.submit-field input:focus{border-color:var(--teal)}
+.btn-submit{background:var(--teal);color:var(--white);border:none;border-radius:var(--rs);padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.btn-submit:hover{background:var(--teal-dark)}
+
+.hero-trust{display:flex;align-items:center;gap:0;background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:var(--r);padding:16px 24px;margin-bottom:32px;flex-wrap:wrap;gap:0;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.trust-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;flex:1;min-width:140px}
+.trust-num{font-size:28px;font-weight:800;color:var(--teal-dark);line-height:1}
+.trust-label{font-size:12px;color:var(--slate-mid);margin-top:4px;line-height:1.4;max-width:140px}
+.trust-divider{width:1px;height:40px;background:var(--border);flex-shrink:0}
+@media(max-width:640px){.hero-trust{flex-direction:column;gap:12px}.trust-divider{width:40px;height:1px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <span class="nav-icon">&#x1f33f;</span>
+    <span class="nav-brand">Wise Hub &#x83ef;&#x601d;&#x532f;</span>
+    <span style="color:#cbd5e1;margin:0 8px">|</span>
+    <span class="nav-sub">Inclusive Job Design Tool</span>
+  </div>
+</nav>
+<div id="pb-wrap"><div id="pb"></div></div>
+
+<!-- HERO -->
+<div id="s0" class="screen active">
+  <div class="hero-inner">
+    <div class="hero-badge">&#x1f91d; Powered by Wise Hub &#x83ef;&#x601d;&#x532f;</div>
+    <h1 class="hero-title">Design <em>inclusive jobs</em> that work for your business</h1>
+    <p class="hero-sub">Answer a few quick questions about your workflow and team. We&rsquo;ll generate a tailored role design report &mdash; including specific job designs, HK funding guidance, and SEN youth matching recommendations.</p>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-num">20+</span><span class="trust-label">SEN youth currently placed as vending machine operators &amp; call agents</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-num">7+</span><span class="trust-label">Years in Hong Kong&rsquo;s social sector with extensive NGO &amp; partner network</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-num">🤝</span><span class="trust-label">Trusted by SMEs, NGOs &amp; govt bodies across Hong Kong</span></div>
+    </div>
+    <div class="hero-pills">
+      <span class="pill">&#x1f50d; Workflow analysis</span>
+      <span class="pill">&#x1f6e0;&#xfe0f; Role design</span>
+      <span class="pill">&#x1f91d; SEN youth matching</span>
+      <span class="pill">&#x1f4b0; HK Funding guidance</span>
+    </div>
+    <button class="btn-primary" onclick="goTo(1)">Start Free Assessment &rarr;</button>
+    <button class="btn-demo" onclick="runDemo()" style="margin-top:12px;background:transparent;border:2px solid var(--teal);color:var(--teal-dark);border-radius:var(--rs);padding:12px 28px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;">▶ See a live demo</button>
+    <p class="hero-note">Takes about 5 minutes &middot; No sign-up required</p>
+  </div>
+</div>
+
+<!-- STEP 1: BUSINESS BASICS -->
+<div id="s1" class="screen">
+  <div class="step-page">
+    <div class="step-indicator">
+      <div class="step-dot" id="dot1">1</div><div class="step-line" id="line12"></div>
+      <div class="step-dot" id="dot2">2</div><div class="step-line" id="line23"></div>
+      <div class="step-dot" id="dot3">3</div><div class="step-line" id="line34"></div>
+      <div class="step-dot" id="dot4">4</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Business Basics</div>
+      <div class="card-sub">Tell us about your business so we can tailor the report.</div>
+      <div class="field" id="f-bname">
+        <label class="field-label" for="bname">Business name <span style="color:var(--red)">*</span></label>
+        <input class="tinput" type="text" id="bname" placeholder="e.g. Sunrise Bakery">
+        <div class="err-msg">Please enter your business name.</div>
+      </div>
+      <div class="field" id="f-sector">
+        <label class="field-label">Industry sector <span style="color:var(--red)">*</span></label>
+        <div class="opt-grid cols2" id="sector-grid">
+          <label class="opt-item" onclick="pickRadio('sector','retail',this)"><input type="radio" name="sector" value="retail"><span class="opt-check">&#x2713;</span>&#x1f6cd;&#xfe0f; Retail</label>
+          <label class="opt-item" onclick="pickRadio('sector','fnb',this)"><input type="radio" name="sector" value="fnb"><span class="opt-check">&#x2713;</span>&#x1f35c; F&amp;B / Restaurant</label>
+          <label class="opt-item" onclick="pickRadio('sector','hospitality',this)"><input type="radio" name="sector" value="hospitality"><span class="opt-check">&#x2713;</span>&#x1f3e8; Hospitality</label>
+          <label class="opt-item" onclick="pickRadio('sector','wellness',this)"><input type="radio" name="sector" value="wellness"><span class="opt-check">&#x2713;</span>&#x1f486; Wellness / Clinic</label>
+          <label class="opt-item" onclick="pickRadio('sector','other',this)"><input type="radio" name="sector" value="other"><span class="opt-check">&#x2713;</span>&#x1f3e2; Other</label>
+        </div>
+        <div class="err-msg">Please select a sector.</div>
+      </div>
+      <div class="field" id="f-size">
+        <label class="field-label" for="teamsize">Team size <span style="color:var(--red)">*</span></label>
+        <select id="teamsize">
+          <option value="">Select team size&hellip;</option>
+          <option value="micro">Micro (1&ndash;3 people)</option>
+          <option value="small">Small (4&ndash;10 people)</option>
+          <option value="medium">Medium (11&ndash;30 people)</option>
+          <option value="larger">Larger (30+ people)</option>
+        </select>
+        <div class="err-msg">Please select your team size.</div>
+      </div>
+      <div class="field" id="f-channels">
+        <label class="field-label">Customer channels <span style="color:var(--red)">*</span> <span style="font-weight:400;color:var(--slate-mid)">(select all that apply)</span></label>
+        <div class="opt-grid" id="channels-grid">
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="channels" value="walkin"><span class="opt-check sq">&#x2713;</span>&#x1f6b6; Walk-in</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="channels" value="phone"><span class="opt-check sq">&#x2713;</span>&#x1f4de; Phone</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="channels" value="whatsapp"><span class="opt-check sq">&#x2713;</span>&#x1f4ac; WhatsApp</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="channels" value="social"><span class="opt-check sq">&#x2713;</span>&#x1f4f1; Social media</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="channels" value="online"><span class="opt-check sq">&#x2713;</span>&#x1f310; Online shop</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="channels" value="email"><span class="opt-check sq">&#x2713;</span>&#x1f4e7; Email</label>
+        </div>
+        <div class="err-msg">Please select at least one channel.</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goTo(0)">&larr; Back</button>
+      <button class="btn-next" onclick="validateStep1()">Next: Pain Points &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2: PAIN POINTS -->
+<div id="s2" class="screen">
+  <div class="step-page">
+    <div class="step-indicator">
+      <div class="step-dot done" id="dot1">&#x2713;</div><div class="step-line done" id="line12"></div>
+      <div class="step-dot active" id="dot2">2</div><div class="step-line" id="line23"></div>
+      <div class="step-dot" id="dot3">3</div><div class="step-line" id="line34"></div>
+      <div class="step-dot" id="dot4">4</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Pain Points</div>
+      <div class="card-sub">Which operational challenges do you face most often? Select all that apply.</div>
+      <div class="field" id="f-pain">
+        <div class="opt-grid cols2" id="pain-grid">
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="enquiries"><span class="opt-check sq">&#x2713;</span>&#x1f4e9; Customer enquiries pile up or go unanswered</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="bookings"><span class="opt-check sq">&#x2713;</span>&#x1f4c5; Booking/reservation management is manual</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="followup"><span class="opt-check sq">&#x2713;</span>&#x1f514; Follow-ups and reminders get missed</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="dataentry"><span class="opt-check sq">&#x2713;</span>&#x1f4ca; Data entry and records always behind</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="reviews"><span class="opt-check sq">&#x2713;</span>&#x2b50; Reviews and feedback not monitored</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="social_mgmt"><span class="opt-check sq">&#x2713;</span>&#x1f4ac; Social media comments go unmanaged</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="reporting"><span class="opt-check sq">&#x2713;</span>&#x1f4c8; Daily sales reporting is inconsistent</label>
+          <label class="opt-item" onclick="toggleCheck(this)"><input type="checkbox" name="pain" value="ordering"><span class="opt-check sq">&#x2713;</span>&#x1f4e6; Order tracking and updates are manual</label>
+        </div>
+        <div class="err-msg">Please select at least one pain point.</div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="otherpain">Anything else? <span style="font-weight:400;color:var(--slate-mid)">(optional)</span></label>
+        <textarea id="otherpain" placeholder="Describe any other workflow challenges&hellip;"></textarea>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+      <button class="btn-next" onclick="validateStep2()">Next: Readiness Check &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3: READINESS CHECK -->
+<div id="s3" class="screen">
+  <div class="step-page">
+    <div class="step-indicator">
+      <div class="step-dot done">&#x2713;</div><div class="step-line done"></div>
+      <div class="step-dot done">&#x2713;</div><div class="step-line done"></div>
+      <div class="step-dot active">3</div><div class="step-line"></div>
+      <div class="step-dot">4</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Readiness Check</div>
+      <div class="card-sub">How ready is your workplace for an inclusive hire? Select the status for each item.</div>
+      <div class="readiness-list" id="readiness-list">
+        <div class="readiness-item" id="ri0">
+          <span class="readiness-label">Written SOPs or checklists exist for key tasks</span>
+          <div class="readiness-btns">
+            <button class="rb" onclick="setReady(0,'ready',this)">&#x2705; Ready</button>
+            <button class="rb" onclick="setReady(0,'partial',this)">&#x1f7e1; Partial</button>
+            <button class="rb" onclick="setReady(0,'not',this)">&#x274c; Not Yet</button>
+          </div>
+        </div>
+        <div class="readiness-item" id="ri1">
+          <span class="readiness-label">A named supervisor or buddy available for onboarding</span>
+          <div class="readiness-btns">
+            <button class="rb" onclick="setReady(1,'ready',this)">&#x2705; Ready</button>
+            <button class="rb" onclick="setReady(1,'partial',this)">&#x1f7e1; Partial</button>
+            <button class="rb" onclick="setReady(1,'not',this)">&#x274c; Not Yet</button>
+          </div>
+        </div>
+        <div class="readiness-item" id="ri2">
+          <span class="readiness-label">Stable, predictable daily schedule</span>
+          <div class="readiness-btns">
+            <button class="rb" onclick="setReady(2,'ready',this)">&#x2705; Ready</button>
+            <button class="rb" onclick="setReady(2,'partial',this)">&#x1f7e1; Partial</button>
+            <button class="rb" onclick="setReady(2,'not',this)">&#x274c; Not Yet</button>
+          </div>
+        </div>
+        <div class="readiness-item" id="ri3">
+          <span class="readiness-label">Quiet or low-distraction workspace (if on-site)</span>
+          <div class="readiness-btns">
+            <button class="rb" onclick="setReady(3,'ready',this)">&#x2705; Ready</button>
+            <button class="rb" onclick="setReady(3,'partial',this)">&#x1f7e1; Partial</button>
+            <button class="rb" onclick="setReady(3,'not',this)">&#x274c; Not Yet</button>
+          </div>
+        </div>
+        <div class="readiness-item" id="ri4">
+          <span class="readiness-label">Basic computer / smartphone access can be provided</span>
+          <div class="readiness-btns">
+            <button class="rb" onclick="setReady(4,'ready',this)">&#x2705; Ready</button>
+            <button class="rb" onclick="setReady(4,'partial',this)">&#x1f7e1; Partial</button>
+            <button class="rb" onclick="setReady(4,'not',this)">&#x274c; Not Yet</button>
+          </div>
+        </div>
+        <div class="readiness-item" id="ri5">
+          <span class="readiness-label">Owner/manager open to workflow changes</span>
+          <div class="readiness-btns">
+            <button class="rb" onclick="setReady(5,'ready',this)">&#x2705; Ready</button>
+            <button class="rb" onclick="setReady(5,'partial',this)">&#x1f7e1; Partial</button>
+            <button class="rb" onclick="setReady(5,'not',this)">&#x274c; Not Yet</button>
+          </div>
+        </div>
+      </div>
+      <div id="readiness-err" style="display:none;color:var(--red);font-size:12px;margin-top:12px;font-weight:500">Please select a status for all readiness items.</div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+      <button class="btn-next" onclick="validateStep3()">Next: Role Appetite &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4: ROLE APPETITE -->
+<div id="s4" class="screen">
+  <div class="step-page">
+    <div class="step-indicator">
+      <div class="step-dot done">&#x2713;</div><div class="step-line done"></div>
+      <div class="step-dot done">&#x2713;</div><div class="step-line done"></div>
+      <div class="step-dot done">&#x2713;</div><div class="step-line done"></div>
+      <div class="step-dot active">4</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Role Appetite</div>
+      <div class="card-sub">A few final questions to complete your report.</div>
+      <div class="field" id="f-parttime">
+        <label class="field-label">Part-time arrangement OK? <span style="color:var(--red)">*</span></label>
+        <div class="opt-grid" id="parttime-grid">
+          <label class="opt-item" onclick="pickRadio('parttime','yes',this)"><input type="radio" name="parttime" value="yes"><span class="opt-check">&#x2713;</span>&#x2705; Yes, open to part-time</label>
+          <label class="opt-item" onclick="pickRadio('parttime','fullonly',this)"><input type="radio" name="parttime" value="fullonly"><span class="opt-check">&#x2713;</span>&#x1f4cb; Full-time only</label>
+          <label class="opt-item" onclick="pickRadio('parttime','unsure',this)"><input type="radio" name="parttime" value="unsure"><span class="opt-check">&#x2713;</span>&#x1f914; Unsure</label>
+        </div>
+        <div class="err-msg">Please select an option.</div>
+      </div>
+      <div class="field" id="f-arrangement">
+        <label class="field-label">Work arrangement <span style="color:var(--red)">*</span></label>
+        <div class="opt-grid" id="arrangement-grid">
+          <label class="opt-item" onclick="pickRadio('arrangement','remote',this)"><input type="radio" name="arrangement" value="remote"><span class="opt-check">&#x2713;</span>&#x1f3e0; Remote</label>
+          <label class="opt-item" onclick="pickRadio('arrangement','hybrid',this)"><input type="radio" name="arrangement" value="hybrid"><span class="opt-check">&#x2713;</span>&#x1f504; Hybrid</label>
+          <label class="opt-item" onclick="pickRadio('arrangement','onsite',this)"><input type="radio" name="arrangement" value="onsite"><span class="opt-check">&#x2713;</span>&#x1f3e2; On-site</label>
+        </div>
+        <div class="err-msg">Please select an option.</div>
+      </div>
+      <div class="field" id="f-senexp">
+        <label class="field-label">Prior SEN hiring experience <span style="color:var(--red)">*</span></label>
+        <div class="opt-grid" id="senexp-grid">
+          <label class="opt-item" onclick="pickRadio('senexp','yes',this)"><input type="radio" name="senexp" value="yes"><span class="opt-check">&#x2713;</span>&#x2705; Yes, we&rsquo;ve hired SEN</label>
+          <label class="opt-item" onclick="pickRadio('senexp','considered',this)"><input type="radio" name="senexp" value="considered"><span class="opt-check">&#x2713;</span>&#x1f914; Considered it</label>
+          <label class="opt-item" onclick="pickRadio('senexp','new',this)"><input type="radio" name="senexp" value="new"><span class="opt-check">&#x2713;</span>&#x1f331; New to this</label>
+        </div>
+        <div class="err-msg">Please select an option.</div>
+      </div>
+      <div class="field" id="f-funding">
+        <label class="field-label">Aware of HK government funding for inclusive hiring? <span style="color:var(--red)">*</span></label>
+        <div class="opt-grid" id="funding-grid">
+          <label class="opt-item" onclick="pickRadio('funding','yes',this)"><input type="radio" name="funding" value="yes"><span class="opt-check">&#x2713;</span>&#x2705; Yes, familiar</label>
+          <label class="opt-item" onclick="pickRadio('funding','heard',this)"><input type="radio" name="funding" value="heard"><span class="opt-check">&#x2713;</span>&#x1f442; Heard of it</label>
+          <label class="opt-item" onclick="pickRadio('funding','no',this)"><input type="radio" name="funding" value="no"><span class="opt-check">&#x2713;</span>&#x2753; Not really</label>
+        </div>
+        <div class="err-msg">Please select an option.</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goTo(3)">&larr; Back</button>
+      <button class="btn-next" onclick="validateStep4()" style="background:var(--teal-dark);font-size:16px;padding:14px 32px">Generate My Report &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="s5" class="screen">
+  <div class="spinner"></div>
+  <div id="loading-msg">Analysing your workflow&hellip;</div>
+</div>
+
+<!-- REPORT -->
+<div id="s6" class="screen">
+  <div class="report-hero">
+    <h1>Your Inclusive Job Design Report</h1>
+    <p>Prepared by Wise Hub &#x83ef;&#x601d;&#x532f; &middot; Based on your assessment responses</p>
+  </div>
+  <div class="report-body" id="report-body"></div>
+  <div style="text-align:center;padding:0 20px 16px">
+    <button class="btn-reset" onclick="resetAll()">&#x21a9; Start a new assessment</button>
+  </div>
+  <div class="disclaimer">This report is generated based on your inputs and Wise Hub&rsquo;s advisory framework. Funding eligibility should be confirmed directly with the relevant Hong Kong government bureaus. Role suitability depends on individual candidate strengths and is assessed collaboratively with Wise Hub&rsquo;s talent team.</div>
+</div>
+
+<script>
+// STATE
+const S = {
+  bname:'', sector:'', teamsize:'', channels:[],
+  pain:[], otherpain:'',
+  readiness:[null,null,null,null,null,null],
+  parttime:'', arrangement:'', senexp:'', funding:''
+};
+
+// NAVIGATION
+const PROG = {0:0,1:25,2:50,3:75,4:90,5:90,6:100};
+function goTo(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('pb').style.width=PROG[n]+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateDots(n);
+}
+function updateDots(step){
+  for(let i=1;i<=4;i++){
+    const d=document.getElementById('dot'+i);
+    if(!d)continue;
+    d.classList.remove('active','done');
+    if(i<step){d.classList.add('done');d.innerHTML='&#x2713;';}
+    else if(i===step){d.classList.add('active');d.textContent=i;}
+    else{d.textContent=i;}
+  }
+  for(let i=1;i<=3;i++){
+    const l=document.getElementById('line'+i+(i+1));
+    if(l)l.classList.toggle('done',i<step);
+  }
+}
+
+// OPTION HELPERS
+function pickRadio(name,val,el){
+  el.closest('.opt-grid').querySelectorAll('.opt-item').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  S[name]=val;
+  const f=el.closest('.field');
+  if(f)f.classList.remove('has-error');
+}
+function toggleCheck(el){
+  el.classList.toggle('sel');
+  const inp=el.querySelector('input');
+  const nm=inp.name, val=inp.value;
+  inp.checked=el.classList.contains('sel');
+  const arr=nm==='channels'?S.channels:S.pain;
+  if(el.classList.contains('sel')){if(!arr.includes(val))arr.push(val);}
+  else{const i=arr.indexOf(val);if(i>-1)arr.splice(i,1);}
+  const f=el.closest('.field');
+  if(f)f.classList.remove('has-error');
+}
+
+// READINESS
+function setReady(idx,state,btn){
+  const item=document.getElementById('ri'+idx);
+  item.querySelectorAll('.rb').forEach(b=>b.classList.remove('sr','sp','sn'));
+  if(state==='ready')btn.classList.add('sr');
+  else if(state==='partial')btn.classList.add('sp');
+  else btn.classList.add('sn');
+  S.readiness[idx]=state;
+  item.classList.remove('r-error');
+  document.getElementById('readiness-err').style.display='none';
+}
+
+// VALIDATION
+function validateStep1(){
+  let ok=true;
+  S.bname=document.getElementById('bname').value.trim();
+  const fn=document.getElementById('f-bname');
+  if(!S.bname){fn.classList.add('has-error');ok=false;}else fn.classList.remove('has-error');
+  const fs=document.getElementById('f-sector');
+  if(!S.sector){fs.classList.add('has-error');ok=false;}else fs.classList.remove('has-error');
+  S.teamsize=document.getElementById('teamsize').value;
+  const fz=document.getElementById('f-size');
+  if(!S.teamsize){fz.classList.add('has-error');ok=false;}else fz.classList.remove('has-error');
+  const fc=document.getElementById('f-channels');
+  if(!S.channels.length){fc.classList.add('has-error');ok=false;}else fc.classList.remove('has-error');
+  if(ok)goTo(2);
+}
+function validateStep2(){
+  S.otherpain=document.getElementById('otherpain').value.trim();
+  const fp=document.getElementById('f-pain');
+  if(!S.pain.length){fp.classList.add('has-error');return;}
+  fp.classList.remove('has-error');
+  goTo(3);
+}
+function validateStep3(){
+  if(S.readiness.some(r=>r===null)){
+    document.getElementById('readiness-err').style.display='block';
+    S.readiness.forEach((r,i)=>{if(r===null)document.getElementById('ri'+i).classList.add('r-error');});
+    return;
+  }
+  goTo(4);
+}
+function validateStep4(){
+  let ok=true;
+  ['parttime','arrangement','senexp','funding'].forEach(n=>{
+    const f=document.getElementById('f-'+n);
+    if(!S[n]){f.classList.add('has-error');ok=false;}else f.classList.remove('has-error');
+  });
+  if(ok)startLoading();
+}
+
+// LOADING
+function startLoading(){
+  goTo(5);
+  const msgs=['Analysing your workflow…','Identifying SEN-suitable roles…','Matching to Wise Hub talent pool…','Checking funding eligibility…','Preparing your report…'];
+  let i=0;
+  const el=document.getElementById('loading-msg');
+  const iv=setInterval(()=>{i++;if(i<msgs.length)el.textContent=msgs[i];},500);
+  setTimeout(()=>{clearInterval(iv);generateReport();goTo(6);},2500);
+}
+
+// HELPERS
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function sectorLabel(s){return{retail:'Retail',fnb:'F&B / Restaurant',hospitality:'Hospitality',wellness:'Wellness / Clinic',other:'Other'}[s]||s;}
+function sizeLabel(s){return{micro:'Micro (1-3)',small:'Small (4-10)',medium:'Medium (11-30)',larger:'Larger (30+)'}[s]||s;}
+function chLabel(c){return{walkin:'Walk-in',phone:'Phone',whatsapp:'WhatsApp',social:'Social media',online:'Online shop',email:'Email'}[c]||c;}
+
+// REPORT GENERATION
+function generateReport(){
+  const pain=S.pain, sector=S.sector;
+
+  // Score
+  const rv={ready:1,partial:0.5,not:0};
+  const total=S.readiness.reduce((a,r)=>a+(rv[r]||0),0);
+  const scoreRaw=Math.round(total/6*100);
+  const scoreClass=scoreRaw>=70?'high':scoreRaw>=40?'mid':'low';
+  const scoreLabel=scoreRaw>=70?'High Readiness':scoreRaw>=40?'Partial Readiness':'Low Readiness';
+  const scoreMsg=scoreRaw>=70?'Your workplace is well-positioned to welcome an inclusive hire. Proceed with role design.'
+    :scoreRaw>=40?'Some gaps exist. We recommend addressing the key items below before posting the role.'
+    :'Your workplace needs some workflow improvements before hiring. Wise Hub can help you get there.';
+
+  // Sector desc
+  const sDesc={
+    retail:'A retail SME thrives on consistent customer touchpoints and product availability. Streamlining enquiry handling and order communications can free your core team to focus on in-store experience.',
+    fnb:'F&amp;B operations depend on reliable reservation management and fast customer communication. Reducing manual follow-up burden lets your team focus on food quality and service.',
+    hospitality:'Hospitality businesses succeed through attentive guest communication and seamless appointment coordination. Consistent follow-up and feedback capture build long-term loyalty.',
+    wellness:'Wellness and clinic settings require clear, boundaries-aware communication. Structured workflows protect both client experience and staff wellbeing.',
+    other:'SMEs thrive when routine communication and admin tasks are handled consistently, freeing owners to focus on core business activities.'
+  };
+
+  // Pain map
+  const pMap={
+    enquiries:['Customer enquiry handling','Owner/staff respond manually, inconsistently','AI chatbot drafts replies from FAQ','Human confirms edge cases and escalations'],
+    bookings:['Booking &amp; reservation management','Manual WhatsApp/phone, error-prone','AI pre-fills booking from form; agent confirms','Human resolves conflicts and special requests'],
+    followup:['Follow-up &amp; reminder sending','Frequently missed or ad hoc','AI schedules reminders; agent sends via WhatsApp','Human handles no-shows and rescheduling'],
+    dataentry:['Data entry &amp; record keeping','Done manually, always delayed','AI pre-fills from forms; agent verifies','Human approves exceptions'],
+    reviews:['Review &amp; feedback monitoring','No system; rarely checked','AI flags new reviews; agent logs and escalates','Human decides on responses to complaints'],
+    social_mgmt:['Social media comment management','Ignored during busy periods','AI flags comments needing reply; agent responds','Human reviews sensitive topics'],
+    reporting:['Daily sales reporting','Inconsistent or missing','AI extracts from POS export; agent checks','Human resolves discrepancies'],
+    ordering:['Order tracking &amp; customer updates','Manual lookups and replies','AI pulls order data; agent sends update','Human handles complaints and exceptions']
+  };
+
+  // Roles
+  const roleA={id:'A',title:'Customer Enquiry &amp; Order Agent',complexity:'Low',
+    fitSME:'Frees owner from handling repetitive WhatsApp/DM enquiries and order status questions daily.',
+    tasks:['Reply to product/service enquiries via WhatsApp or chat','Send order status updates using templates','Log enquiry types in daily tracker','Escalate non-standard queries'],
+    fitSEN:'Text-based, script-supported, works from home. Suits Wise Hub call centre alumni with chat experience.',
+    support:['WhatsApp Business access','Reply template library (Wise Hub builds this)','Weekly 15-min check-in'],remote:'Yes'};
+  const roleB={id:'B',title:'Reservation &amp; Follow-Up Coordinator',complexity:'Low–Medium',
+    fitSME:'Prevents lost bookings and missed follow-ups without adding a full-time receptionist.',
+    tasks:['Confirm new reservations via WhatsApp or phone','Send 24h reminder messages using templates','Log no-shows and send reschedule message','Track catering/group enquiries and follow up'],
+    fitSEN:'Highly scripted and routine. Defined hours mean predictable schedule. Strong match for Wise Hub voice and chat alumni.',
+    support:['Booking script and FAQ (Wise Hub helps build)','Shared Google Sheet or booking tool','Named escalation contact'],remote:'Yes'};
+  const roleC={id:'C',title:'Appointment &amp; Guest Experience Agent',complexity:'Low',
+    fitSME:'Reduces no-shows, handles repeat enquiries, and frees frontline staff to focus on service delivery.',
+    tasks:['Confirm appointment bookings via WhatsApp','Send reminder messages 24h before appointments','Respond to pricing and availability enquiries','Log post-visit feedback via simple survey','Flag complaints to owner immediately'],
+    fitSEN:'Highly routine and template-driven. Clear escalation rules reduce decision pressure. Works during defined hours.',
+    support:['Shared booking calendar (Google Calendar)','Reminder templates','Written escalation rules'],remote:'Yes'};
+  const roleD={id:'D',title:'Data &amp; Reporting Assistant',complexity:'Low',
+    fitSME:'Clears the data entry backlog and creates consistent daily records — work that always gets deprioritised.',
+    tasks:['Enter daily sales data into shared spreadsheet','Tag product photos or catalogue items using provided list','Monitor and log reviews on tracker','Generate end-of-day summary report from template'],
+    fitSEN:'Highly structured, repetitive, checklist-driven. Clear measurable output per session. No customer interaction required.',
+    support:['Access to spreadsheet/POS export','One-off onboarding session','Checklist provided by Wise Hub'],remote:'Yes'};
+
+  const roles=[];
+  if(sector==='retail'||(pain.includes('enquiries')&&pain.includes('ordering')))roles.push(roleA);
+  if(sector==='fnb'||(pain.includes('bookings')&&pain.includes('followup'))){if(!roles.find(r=>r.id==='B'))roles.push(roleB);}
+  if(sector==='hospitality'||sector==='wellness'||(pain.includes('bookings')&&pain.includes('reviews'))){if(!roles.find(r=>r.id==='C'))roles.push(roleC);}
+  if(pain.includes('dataentry')||pain.includes('reporting')){if(!roles.find(r=>r.id==='D'))roles.push(roleD);}
+  if(!roles.length){if(pain.includes('enquiries')||pain.includes('ordering'))roles.push(roleA);else if(pain.includes('bookings')||pain.includes('followup'))roles.push(roleB);else roles.push(roleD);}
+  if(roles.length===1){if(!roles.find(r=>r.id==='D'))roles.push(roleD);else roles.push(roleA);}
+  const selRoles=roles.slice(0,3);
+
+  // Advice
+  const aMap={
+    retail:'Use WhatsApp Business (free) + Google Sheets. Build a library of 10–15 reply templates before the agent starts. Daily structure: check queue &rarr; reply &rarr; flag &rarr; submit 5-line report. Weekly 15-min video check-in.',
+    fnb:'Set defined shift hours (e.g. 10am–2pm and 5pm–8pm). Write every escalation rule down — never leave decisions to judgment in early weeks. Use a shared Google Sheet for bookings.',
+    hospitality:'Share a live Google Calendar with the agent. Write a one-page ‘what I answer / what I escalate’ rule sheet. Reminders via WhatsApp work well even without paid tools.',
+    wellness:'For clinics: written boundary rule is essential — ‘Do not answer clinical questions, forward immediately to [named person].’ Feedback collection via simple WhatsApp or Google Form.',
+    other:'Write all instructions in a shared Google Doc. No verbal-only briefings. Start with one clear task and expand scope only after the first 30-day review.'
+  };
+
+  // Week 1 actions
+  const w1={
+    retail:'Share your top 5 most common customer enquiries with Wise Hub so we can build your reply template library.',
+    fnb:'Write down your 10 most common reservation questions and your current no-show rate. Send to Wise Hub.',
+    hospitality:'List your 10 most common enquiries and decide: WhatsApp or phone reminders? Share with Wise Hub.',
+    wellness:'List your 10 most common enquiries and decide: WhatsApp or phone reminders? Share with Wise Hub.',
+    other:'Map your top 3 most time-consuming daily tasks. Share with Wise Hub.'
+  };
+
+  // Gap items
+  const gapItems=[
+    {label:'Written SOPs or checklists exist for key tasks',fix:'Wise Hub can help you create a simple task checklist and one-page SOP before the hire starts.'},
+    {label:'A named supervisor or buddy available for onboarding',fix:'Designate one team member as the point of contact. 15 minutes a day is enough for the first 2 weeks.'},
+    {label:'Stable, predictable daily schedule',fix:'Define fixed shift hours for the new role before posting. Consistency reduces anxiety and improves performance.'},
+    {label:'Quiet or low-distraction workspace (if on-site)',fix:'If fully remote, this may not apply. For on-site roles, identify a quiet corner or desk with headphones.'},
+    {label:'Basic computer / smartphone access can be provided',fix:'A shared device with a WhatsApp Business account is the minimum. Wise Hub can advise on setup.'},
+    {label:'Owner/manager open to workflow changes',fix:'Inclusive hiring works best when the team sees it as an opportunity, not a risk. Wise Hub can run a short briefing.'}
+  ];
+
+  // BUILD HTML
+  let html='';
+  let sn=1;
+
+  // 1. SME Snapshot
+  html+=`<div class="report-section">
+    <div class="section-title"><span class="section-num">${sn++}</span>SME Snapshot</div>
+    <div class="snapshot-grid">
+      <div class="snap-item"><div class="snap-label">Business</div><div class="snap-val">${esc(S.bname)||'Your Business'}</div></div>
+      <div class="snap-item"><div class="snap-label">Sector</div><div class="snap-val">${sectorLabel(sector)}</div></div>
+      <div class="snap-item"><div class="snap-label">Team size</div><div class="snap-val">${sizeLabel(S.teamsize)}</div></div>
+      <div class="snap-item"><div class="snap-label">Channels</div><div class="snap-val">${S.channels.map(chLabel).join(', ')}</div></div>
+    </div>
+    <div class="snap-desc">${sDesc[sector]||sDesc.other}</div>
+  </div>`;
+
+  // 2. Readiness Score
+  html+=`<div class="report-section">
+    <div class="section-title"><span class="section-num">${sn++}</span>Readiness Score</div>
+    <div class="score-wrap ${scoreClass}">
+      <div class="score-circle"><span class="score-num">${scoreRaw}</span><span class="score-pct">%</span></div>
+      <div><div class="score-badge">${scoreLabel}</div><div class="score-msg">${scoreMsg}</div></div>
+    </div>
+  </div>`;
+
+  // 3. Readiness Gaps (if any not-yet)
+  const gaps=S.readiness.map((r,i)=>r==='not'?gapItems[i]:null).filter(Boolean);
+  if(gaps.length){
+    html+=`<div class="report-section"><div class="section-title"><span class="section-num">${sn++}</span>Readiness Gaps</div>`;
+    gaps.forEach(g=>{html+=`<div class="gap-alert"><span class="gap-icon">&#x26a0;&#xfe0f;</span><div><div class="gap-text">${g.label}</div><div class="gap-fix">${g.fix}</div></div></div>`;});
+    html+=`</div>`;
+  }
+
+  // 4. Workflow Opportunities
+  const rows=pain.filter(p=>pMap[p]).map(p=>{const[t,c,a,h]=pMap[p];return`<tr><td>${t}</td><td>${c}</td><td>${a}</td><td>${h}</td></tr>`;}).join('');
+  if(rows){
+    html+=`<div class="report-section">
+      <div class="section-title"><span class="section-num">${sn++}</span>Workflow Opportunities</div>
+      <div class="table-wrap"><table class="opp-table">
+        <thead><tr><th>Task</th><th>Current State</th><th>AI Can Help</th><th>Human Must Lead</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>`;
+  }
+
+  // 5. Recommended Roles
+  html+=`<div class="report-section"><div class="section-title"><span class="section-num">${sn++}</span>Recommended Roles</div>`;
+  selRoles.forEach(role=>{
+    const cc=role.complexity.includes('Medium')?'tag-amber':'tag-green';
+    html+=`<div class="role-card">
+      <div class="role-header">
+        <div class="role-title">${role.title}</div>
+        <div><span class="tag ${cc}">Complexity: ${role.complexity}</span><span class="tag tag-teal">Remote: ${role.remote}</span><span class="tag tag-green">&#x2705; SEN community posting</span></div>
+      </div>
+      <p style="font-size:14px;color:var(--slate-mid);line-height:1.6">${role.fitSME}</p>
+      <div class="role-body">
+        <div><div class="role-col-label">Key Tasks</div><div class="role-tasks">${role.tasks.map(t=>`<span class="role-task">${t}</span>`).join('')}</div></div>
+        <div><div class="role-col-label">Why it fits SEN youth</div><p>${role.fitSEN}</p></div>
+        <div><div class="role-col-label">Support needed from employer</div><div class="role-tasks">${role.support.map(t=>`<span class="role-task">${t}</span>`).join('')}</div></div>
+        <div><div class="role-col-label">Arrangement</div><p><span class="tag tag-teal">Remote: ${role.remote}</span></p></div>
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // 6. Workflow Design Advice
+  html+=`<div class="report-section">
+    <div class="section-title"><span class="section-num">${sn++}</span>Workflow Design Advice</div>
+    <div class="advice-box">${aMap[sector]||aMap.other}</div>
+  </div>`;
+
+  // 7. Hiring Pathway
+  const pathway=[
+    "Wise Hub facilitates a 1-hour workflow design session. We\'ll build your reply template library and task checklist together.",
+    "Role brief is drafted and posted through Wise Hub\'s SEN youth network and iEnterprise talent pool.",
+    "Shortlisted candidates complete a structured practical exercise — not a traditional interview.",
+    "Wise Hub supports a 2-week onboarding period with daily check-ins.",
+    "30-day and 60-day reviews. Expand scope as the agent settles in."
+  ];
+  html+=`<div class="report-section"><div class="section-title"><span class="section-num">${sn++}</span>Hiring Pathway</div><div class="pathway-steps">`;
+  pathway.forEach((step,i)=>{html+=`<div class="pathway-step"><div class="step-num-circle">${i+1}</div><p>${step}</p></div>`;});
+  html+=`</div></div>`;
+
+  // 8. Funding Notes
+  const fundingNotes=[
+    '&#x1f4bc; <strong>On-the-Job Training Programme for Persons with Disabilities (Labour Department)</strong> &mdash; may cover a portion of wages during the initial training period. Confirm eligibility based on candidate profile.',
+    '&#x1f3d7;&#xfe0f; <strong>Work Orientation and Placement Scheme (WOPS)</strong> &mdash; government placement support for employers hiring persons with disabilities. Confirm if applicable for remote roles.',
+    '&#x1f4bb; <strong>Technology Voucher Programme (TVP) / BUD Fund</strong> &mdash; may subsidise setup costs for WhatsApp Business automation, booking tools, or chatbot integration. Eligibility depends on business registration.'
+  ];
+  html+=`<div class="report-section"><div class="section-title"><span class="section-num">${sn++}</span>Funding &amp; Support Notes</div>`;
+  fundingNotes.forEach(n=>{html+=`<div class="funding-note">${n}</div>`;});
+  if(S.funding==='no'||S.funding==='heard'){
+    html+=`<div class="funding-note highlight">&#x1f4cb; You mentioned you are new to HK government funding. Wise Hub can walk you through the relevant schemes and connect you to the right application contacts.</div>`;
+  }
+  html+=`</div>`;
+
+  // 9. Next Actions
+  html+=`<div class="report-section">
+    <div class="section-title"><span class="section-num">${sn++}</span>Next Actions</div>
+    <div class="action-cards">
+      <div class="action-card"><div class="action-week">Week 1</div><p>${w1[sector]||w1.other}</p></div>
+      <div class="action-card"><div class="action-week">Week 2</div><p>Complete the Wise Hub workplace readiness checklist and confirm your supervision contact person.</p></div>
+      <div class="action-card"><div class="action-week">Week 3</div><p>Review and approve the role brief drafted by Wise Hub, then greenlight the role posting to our SEN youth network.</p></div>
+    </div>
+  </div>`;
+
+  // 10. CTA + SUBMIT
+  html+=`<div class="cta-section">
+    <h2>Ready to move forward?</h2>
+    <p>Wise Hub will help you go from this report to a live, inclusive hire — with workflow support, SEN youth matching, and funding guidance.</p>
+    <div class="cta-btns">
+      <a class="btn-white" href="mailto:team@wisehub.com.hk">📧 Contact Wise Hub</a>
+      <a class="btn-outline-w" href="https://wa.me/85263310775" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="submit-section">
+    <h3 class="submit-title">Get this report sent to your inbox</h3>
+    <p class="submit-sub">Enter your details and Wise Hub will follow up within 1 business day.</p>
+    <form class="submit-form" onsubmit="handleSubmit(event)">
+      <div class="submit-row">
+        <div class="submit-field">
+          <label>Your name</label>
+          <input type="text" id="sub-name" placeholder="e.g. Sarah Chan" required>
+        </div>
+        <div class="submit-field">
+          <label>Email address</label>
+          <input type="email" id="sub-email" placeholder="e.g. sarah@greentable.hk" required>
+        </div>
+        <div class="submit-field">
+          <label>WhatsApp number (optional)</label>
+          <input type="tel" id="sub-phone" placeholder="e.g. +852 9123 4567">
+        </div>
+      </div>
+      <div id="submit-success" style="display:none;background:var(--green-light);border:1px solid var(--green);border-radius:var(--rs);padding:14px 18px;color:#065f46;font-weight:600;font-size:14px;margin-bottom:12px;">
+        ✅ Sent! A Wise Hub advisor will be in touch within 1 business day.
+      </div>
+      <button type="submit" class="btn-submit">Send My Report to Wise Hub →</button>
+    </form>
+  </div>`;
+
+  document.getElementById('report-body').innerHTML=html;
+}
+
+// DEMO MODE
+function runDemo(){
+  // Pre-fill state
+  S.bname='Green Table Café';
+  S.sector='fnb';
+  S.teamsize='small';
+  S.channels=['walkin','whatsapp','online'];
+  S.pain=['enquiries','bookings','followup'];
+  S.readiness=['ready','ready','ready','partial','ready','ready'];
+  S.parttime='yes';
+  S.arrangement='onsite';
+  S.senexp='new';
+  S.funding='heard';
+  // Show loading then report
+  goTo(5);
+  const el=document.getElementById('loading-msg');
+  const msgs=['Analysing workflow…','Matching SEN profiles…','Building role designs…','Checking HK funding…'];
+  let i=0;
+  const iv=setInterval(()=>{i++;if(i<msgs.length)el.textContent=msgs[i];},500);
+  setTimeout(()=>{clearInterval(iv);generateReport();goTo(6);},2500);
+}
+
+// SUBMIT HANDLER
+function handleSubmit(e){
+  e.preventDefault();
+  const name=document.getElementById('sub-name').value.trim();
+  const email=document.getElementById('sub-email').value.trim();
+  const phone=document.getElementById('sub-phone').value.trim();
+  // In production this would POST to an API. For demo: show success.
+  document.getElementById('submit-success').style.display='block';
+  e.target.querySelector('.btn-submit').textContent='✓ Sent!';
+  e.target.querySelector('.btn-submit').disabled=true;
+  e.target.querySelector('.btn-submit').style.background='var(--green)';
+  // Log to console for demo
+  console.log('Submission:', {name, email, phone, business: S.bname, sector: S.sector});
+}
+
+// RESET
+function resetAll(){
+  S.bname='';S.sector='';S.teamsize='';S.channels.length=0;
+  S.pain.length=0;S.otherpain='';
+  S.readiness=[null,null,null,null,null,null];
+  S.parttime='';S.arrangement='';S.senexp='';S.funding='';
+  document.querySelectorAll('.opt-item').forEach(el=>el.classList.remove('sel'));
+  document.querySelectorAll('.rb').forEach(el=>el.classList.remove('sr','sp','sn'));
+  const bn=document.getElementById('bname');if(bn)bn.value='';
+  const ts=document.getElementById('teamsize');if(ts)ts.value='';
+  const op=document.getElementById('otherpain');if(op)op.value='';
+  document.querySelectorAll('.has-error').forEach(el=>el.classList.remove('has-error'));
+  document.querySelectorAll('.r-error').forEach(el=>el.classList.remove('r-error'));
+  document.getElementById('readiness-err').style.display='none';
+  goTo(0);
+}
+</script>
+</body>
+</html>
